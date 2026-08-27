@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beautiful Image Gallery</title>
+
+
+    <!-- =========================
+         INTERNAL CSS
+    ========================== -->
+
+    <style>
+
+        /* Remove default spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* BODY */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #141e30,
+                    #243b55
+                );
+
+            min-height: 100vh;
+
+            padding: 40px 20px;
+        }
+
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+
+        .header h1 {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+
+        .header p {
+            font-size: 18px;
+            color: #dddddd;
+        }
+
+
+        /* GALLERY */
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(250px, 1fr)
+                );
+
+            gap: 25px;
+        }
+
+
+        /* CARD */
+        .card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.35);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        /* CARD HOVER */
+        .card:hover {
+
+            transform:
+                translateY(-10px);
+
+            box-shadow:
+                0 20px 40px
+                rgba(0, 0, 0, 0.5);
+        }
+
+
+        /* IMAGE CONTAINER */
+        .image-container {
+
+            width: 100%;
+
+            height: 230px;
+
+            overflow: hidden;
+        }
+
+
+        /* IMAGE */
+        .image-container img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition:
+                transform 0.5s ease;
+        }
+
+
+        /* IMAGE ZOOM */
+        .card:hover
+        .image-container img {
+
+            transform:
+                scale(1.1);
+        }
+
+
+        /* CARD CONTENT */
+        .content {
+
+            padding: 20px;
+        }
+
+
+        /* CARD TITLE */
+        .content h2 {
+
+            color: #222;
+
+            margin-bottom: 10px;
+
+            font-size: 22px;
+        }
+
+
+        /* CARD TEXT */
+        .content p {
+
+            color: #666;
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* BUTTON */
+        .button {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            padding: 10px 20px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            transition:
+                transform 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+
+        /* BUTTON HOVER */
+        .button:hover {
+
+            transform:
+                scale(1.05);
+
+            opacity: 0.85;
+        }
+
+
+        /* FOOTER */
+        footer {
+
+            text-align: center;
+
+            color: #dddddd;
+
+            margin-top: 45px;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           MOBILE SCREEN
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+
+            .header p {
+                font-size: 15px;
+            }
+
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+
+            .card {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================== -->
+
+    <div class="container">
+
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <h1>📸 My Image Gallery</h1>
+
+            <p>
+                Explore beautiful moments captured in pictures
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             IMAGE GALLERY
+        ========================== -->
+
+        <div class="gallery">
+
+
+            <!-- CARD 1 -->
+
+            <div class="card">
+
+                <div class="image-container">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                        alt="Beautiful Mountain"
+                    >
+
+                </div>
+
+
+                <div class="content">
+
+                    <h2>🏔️ Mountain</h2>
+
+                    <p>
+                        A beautiful mountain landscape
+                        surrounded by nature.
+                    </p>
+
+                    <a
+                        href="#"
+                        class="button"
+                    >
+                        View Image
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="card">
+
+                <div class="image-container">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+                        alt="Beautiful Beach"
+                    >
+
+                </div>
+
+
+                <div class="content">
+
+                    <h2>🏖️ Beach</h2>
+
+                    <p>
+                        Enjoy the beautiful blue ocean
+                        and peaceful beach.
+                    </p>
+
+                    <a
+                        href="#"
+                        class="button"
+                    >
+                        View Image
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="card">
+
+                <div class="image-container">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80"
+                        alt="Beautiful Forest"
+                    >
+
+                </div>
+
+
+                <div class="content">
+
+                    <h2>🌲 Forest</h2>
+
+                    <p>
+                        A peaceful green forest
+                        surrounded by trees.
+                    </p>
+
+                    <a
+                        href="#"
+                        class="button"
+                    >
+                        View Image
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 4 -->
+
+            <div class="card">
+
+                <div class="image-container">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=80"
+                        alt="Beautiful Sunset"
+                    >
+
+                </div>
+
+
+                <div class="content">
+
+                    <h2>🌅 Sunset</h2>
+
+                    <p>
+                        A beautiful sunset over
+                        the natural landscape.
+                    </p>
+
+                    <a
+                        href="#"
+                        class="button"
+                    >
+                        View Image
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 5 -->
+
+            <div class="card">
+
+                <div class="image-container">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
+                        alt="Beautiful Landscape"
+                    >
+
+                </div>
+
+
+                <div class="content">
+
+                    <h2>🌄 Landscape</h2>
+
+                    <p>
+                        A beautiful landscape
+                        surrounded by nature.
+                    </p>
+
+                    <a
+                        href="#"
+                        class="button"
+                    >
+                        View Image
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 6 -->
+
+            <div class="card">
+
+                <div class="image-container">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80"
+                        alt="Beautiful Lake"
+                    >
+
+                </div>
+
+
+                <div class="content">
+
+                    <h2>🏞️ Lake</h2>
+
+                    <p>
+                        Calm water surrounded by
+                        beautiful mountains.
+                    </p>
+
+                    <a
+                        href="#"
+                        class="button"
+                    >
+                        View Image
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 My Beautiful Image Gallery ❤️
+            </p>
+
+        </footer>
+
+
+    </div>
+
+
+</body>
+
+</html>
